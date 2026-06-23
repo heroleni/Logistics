@@ -1,0 +1,12 @@
+@model LoginViewModel
+@{ ViewData["Title"] = "Acceso interno"; }
+<div class="head"><div class="eyebrow">Panel interno</div><h1>Acceso operador / admin</h1></div>
+<div class="card" style="max-width:420px">
+    <form asp-action="Login" method="post">
+        <div asp-validation-summary="All" class="val-err"></div>
+        <div class="frow"><label asp-for="Email">Correo</label><input asp-for="Email" placeholder="operador@@demo.com" /></div>
+        <div class="frow"><label asp-for="Password">Contraseña</label><input asp-for="Password" type="password" placeholder="Demo123!" /></div>
+        <button class="btn" type="submit" style="width:100%">Entrar</button>
+    </form>
+    <p class="hint">Cliente y conductor usan la API REST (no este panel).</p>
+</div>

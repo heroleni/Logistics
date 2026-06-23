@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] · LogiTrack — Panel interno</title>
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+    <header class="topbar">
+        <div class="brand"><span class="mark">◑</span> LogiTrack <span class="tag">Panel interno · MVC</span></div>
+        <nav>
+            @if (User.Identity?.IsAuthenticated == true)
+            {
+                <a asp-controller="Dashboard" asp-action="Index">Operación</a>
+                <a asp-controller="Dashboard" asp-action="Shipments">Envíos</a>
+                @if (User.IsInRole("Admin"))
+                {
+                    <a asp-controller="Admin" asp-action="Index">Finanzas</a>
+                }
+                <span class="who">@User.Identity!.Name</span>
+                <a class="btn-ghost" asp-controller="Account" asp-action="Logout">Salir</a>
+            }
+        </nav>
+    </header>
+    <main class="container">@RenderBody()</main>
+    <footer class="footer">LogiTrack — Paneles internos servidos con MVC · API REST para cliente y conductor</footer>
+</body>
+</html>

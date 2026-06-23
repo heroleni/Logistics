@@ -1,0 +1,46 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: logistics
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-postgres}
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  ai-validation:
+    build: ./services/ai-validation
+    expose: ["8000"]
+
+  notifications:
+    build: ./services/notifications
+    expose: ["3000"]
+
+  web:
+    build:
+      context: .
+      dockerfile: src/Logistics.Web/Dockerfile
+    environment:
+      ConnectionStrings__Default: "Host=db;Database=logistics;Username=postgres;Password=${DB_PASSWORD:-postgres}"
+      Jwt__Key: ${JWT_KEY:-dev-only-super-secret-key-change-me-please-32b}
+      Services__AiValidation: "http://ai-validation:8000"
+      Services__Notifications: "http://notifications:3000"
+      DB_INIT_STRATEGY: ${DB_INIT_STRATEGY:-migrate}
+    depends_on:
+      db: { condition: service_healthy }
+      ai-validation: { condition: service_started }
+      notifications: { condition: service_started }
+    expose: ["8080"]
+
+  nginx:
+    image: nginx:1.27-alpine
+    ports: ["80:80"]
+    volumes: ["./nginx/nginx.conf:/etc/nginx/conf.d/default.conf:ro"]
+    depends_on: [web]
+
+volumes:
+  pgdata:

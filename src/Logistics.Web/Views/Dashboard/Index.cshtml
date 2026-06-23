@@ -1,0 +1,15 @@
+@model DashboardViewModel
+@{ ViewData["Title"] = "Operación"; }
+<div class="head"><div><div class="eyebrow">Operador</div><h1>Tablero operativo</h1></div>
+    <a class="btn" asp-action="Export">Exportar Excel</a></div>
+<div class="stats">
+    <div class="stat"><div class="num">@Model.Total</div><div class="lbl">Total</div></div>
+    <div class="stat"><div class="num">@Model.Delivered</div><div class="lbl">Entregados</div></div>
+    <div class="stat"><div class="num">@Model.Pending</div><div class="lbl">Pendientes</div></div>
+    <div class="stat"><div class="num">@Model.InReview</div><div class="lbl">En revisión</div></div>
+    <div class="stat"><div class="num">@Model.Incidents</div><div class="lbl">Incidencias</div></div>
+</div>
+<div class="card"><div class="eyebrow">Por qué MVC aquí</div>
+<p style="margin:6px 0 0">Este tablero lo renderiza el servidor y se entrega listo al navegador.
+Para un panel administrativo interno, MVC con Razor es directo y cómodo. En cambio,
+cliente y conductor consumen la API REST, pensada para móvil y consultas externas.</p></div>

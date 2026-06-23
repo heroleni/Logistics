@@ -1,0 +1,19 @@
+@model List<Logistics.Domain.Entities.Shipment>
+@{ ViewData["Title"] = "Envíos"; }
+<div class="head"><div class="eyebrow">Operador</div><h1>Envíos</h1></div>
+<table>
+    <thead><tr><th>Guía</th><th>Cliente</th><th>Ruta</th><th>Conductor</th><th>Estado</th><th>Costo</th></tr></thead>
+    <tbody>
+    @foreach (var s in Model)
+    {
+        <tr>
+            <td><strong>@s.TrackingNumber</strong></td>
+            <td>@(s.Client?.FullName ?? "—")</td>
+            <td>@s.PickupPoint → @s.DeliveryPoint</td>
+            <td>@(s.Driver?.User?.FullName ?? "Sin asignar")</td>
+            <td><span class="badge">@s.Status</span></td>
+            <td>$@s.Cost</td>
+        </tr>
+    }
+    </tbody>
+</table>

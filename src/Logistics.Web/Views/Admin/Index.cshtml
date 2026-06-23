@@ -1,0 +1,13 @@
+@model FinanceViewModel
+@{ ViewData["Title"] = "Finanzas"; }
+<div class="head"><div class="eyebrow">Administrador</div><h1>Tablero financiero</h1></div>
+<div class="stats">
+    <div class="stat"><div class="num">$@Model.TotalRevenue</div><div class="lbl">Ingresos (entregados)</div></div>
+    <div class="stat"><div class="num">$@Model.PendingRevenue</div><div class="lbl">Por cobrar</div></div>
+    <div class="stat"><div class="num">@Model.ShipmentCount</div><div class="lbl">Envíos totales</div></div>
+    <div class="stat"><div class="num">$@Model.AvgTicket</div><div class="lbl">Ticket promedio</div></div>
+</div>
+<div class="card"><div class="eyebrow">Nota</div>
+<p style="margin:6px 0 0">El dashboard financiero es exclusivo del administrador. La autorización
+por rol (cookie + Role=Admin) protege esta vista. Es un caso de uso administrativo clásico:
+encaja perfecto con MVC.</p></div>
