@@ -91,12 +91,3 @@ services/
 > la API como el MVC. La lógica de negocio no se duplica.
 
 ---
-
-## ⚠️ Notas honestas
-
-- No se compiló en el entorno de generación (sin SDK .NET). Haz `dotnet build` en
-  Rider; ajusta versiones de paquete si hiciera falta.
-- Genera la migración antes del primer arranque:
-  `dotnet ef migrations add Initial -p src/Logistics.Infrastructure -s src/Logistics.Web`
-- Plan B si la migración falla: `DB_INIT_STRATEGY=ensure` en el `.env`.
-- Es un esqueleto de referencia: entiéndelo y reescríbelo tú. El backend es tuyo.
